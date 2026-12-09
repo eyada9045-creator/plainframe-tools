@@ -15,6 +15,7 @@ ORDER = ["home", "compress", "resize", "crop", "convert", "heic", "webp",
          "privacy", "terms", "about", "contact"]
 CSS_V = "c7b3e125"
 ICON_V = "d4e1a0b7"  # bump when an icon file in /assets changes
+IMG_V = "a3c7f210"  # bump when og-image.png changes
 
 NAV = {
     "en": [("compress", "Compress"), ("resize", "Resize"), ("crop", "Crop"),
@@ -260,7 +261,7 @@ def head(path, p, lang, alt_lang):
   <meta property="og:title" content="{html.escape(p['title'])}">
   <meta property="og:description" content="{html.escape(p['desc'])}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{BASE}/assets/og-image.png">
+  <meta property="og:image" content="{BASE}/assets/og-image.png?v={IMG_V}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="{'ar_AR' if lang == 'ar' else 'en_GB'}">
@@ -268,7 +269,7 @@ def head(path, p, lang, alt_lang):
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{html.escape(p['title'])}">
   <meta name="twitter:description" content="{html.escape(p['desc'])}">
-  <meta name="twitter:image" content="{BASE}/assets/og-image.png">
+  <meta name="twitter:image" content="{BASE}/assets/og-image.png?v={IMG_V}">
   <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
