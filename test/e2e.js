@@ -127,7 +127,7 @@ fs.mkdirSync(TMP, { recursive: true });
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto(BASE + '/ar/');
   const dark = await page.evaluate(() => [getComputedStyle(document.body).backgroundColor, document.documentElement.dir]);
-  log('arabic RTL + dark', dark[1] === 'rtl' && dark[0] === 'rgb(18, 20, 16)', JSON.stringify(dark));
+  log('arabic RTL + dark', dark[1] === 'rtl' && dark[0] === 'rgb(14, 15, 13)', JSON.stringify(dark));
 
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(BASE + '/');

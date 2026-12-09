@@ -13,7 +13,7 @@ from content_ar import PAGES as AR
 BASE = "https://plainframe-tools.pages.dev"
 ORDER = ["home", "compress", "resize", "crop", "convert", "heic", "webp",
          "privacy", "terms", "about", "contact"]
-CSS_V = "d4e1a0b7"
+CSS_V = "c7b3e125"
 ICON_V = "d4e1a0b7"  # bump when an icon file in /assets changes
 
 NAV = {
@@ -269,8 +269,8 @@ def head(path, p, lang, alt_lang):
   <meta name="twitter:title" content="{html.escape(p['title'])}">
   <meta name="twitter:description" content="{html.escape(p['desc'])}">
   <meta name="twitter:image" content="{BASE}/assets/og-image.png">
-  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121410" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/favicon.svg?v={ICON_V}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={ICON_V}">
