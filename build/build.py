@@ -14,6 +14,7 @@ BASE = "https://plainframe-tools.pages.dev"
 ORDER = ["home", "compress", "resize", "crop", "convert", "heic", "webp",
          "privacy", "terms", "about", "contact"]
 CSS_V = "d4e1a0b7"
+ICON_V = "d4e1a0b7"  # bump when an icon file in /assets changes
 
 NAV = {
     "en": [("compress", "Compress"), ("resize", "Resize"), ("crop", "Crop"),
@@ -271,8 +272,8 @@ def head(path, p, lang, alt_lang):
   <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121410" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" href="/assets/favicon.svg?v={ICON_V}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={ICON_V}">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
