@@ -245,6 +245,9 @@ def head(path, p, lang, alt_lang):
     ar_url = BASE + "/ar/" + (path + "/" if path else "")
     en_url = BASE + "/" + (path + "/" if path else "")
     scripts = "".join('\n  <script src="%s?v=%s" defer></script>' % (s, CSS_V) for s in script_list(p))
+    # The other language of this same page.
+    tail = path + "/" if path else ""
+    switch_url = "/" + tail if lang == "ar" else "/ar/" + tail
     return f"""<!doctype html>
 <html lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}">
 <head>
@@ -292,7 +295,7 @@ def head(path, p, lang, alt_lang):
       <nav class="site-nav" aria-label="{NAV_ARIA[lang]}">
         {nav_links(lang, path)}
       </nav>
-      <a class="lang-switch" href="/{('' if lang=='en' else 'ar/') + (path + '/' if path else '') if lang=='en' else ('/' + (path + '/' if path else ''))}" hreflang="{alt_lang}" lang="{alt_lang}">{LANG_LABEL[lang]}</a>
+      <a class="lang-switch" href="{switch_url}" hreflang="{alt_lang}" lang="{alt_lang}">{LANG_LABEL[lang]}</a>
     </div>
   </header>
 """
