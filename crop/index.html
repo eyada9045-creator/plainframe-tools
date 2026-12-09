@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crop an image to a ratio or by hand</title>
+  <meta name="description" content="Crop a JPG, PNG or WebP image freely, or to 1:1, 4:5, 16:9 and 9:16. Drag the frame, watch the live preview, then download the result.">
+  <link rel="canonical" href="https://plainframe-tools.pages.dev/crop/">
+  <link rel="alternate" hreflang="en" href="https://plainframe-tools.pages.dev/crop/">
+  <link rel="alternate" hreflang="ar" href="https://plainframe-tools.pages.dev/ar/crop/">
+  <link rel="alternate" hreflang="x-default" href="https://plainframe-tools.pages.dev/crop/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Plainframe">
+  <meta property="og:title" content="Crop an image to a ratio or by hand">
+  <meta property="og:description" content="Crop a JPG, PNG or WebP image freely, or to 1:1, 4:5, 16:9 and 9:16. Drag the frame, watch the live preview, then download the result.">
+  <meta property="og:url" content="https://plainframe-tools.pages.dev/crop/">
+  <meta property="og:image" content="https://plainframe-tools.pages.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Crop an image to a ratio or by hand">
+  <meta name="twitter:description" content="Crop a JPG, PNG or WebP image freely, or to 1:1, 4:5, 16:9 and 9:16. Drag the frame, watch the live preview, then download the result.">
+  <meta name="twitter:image" content="https://plainframe-tools.pages.dev/assets/og-image.png">
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121410" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v=d4e1a0b7">
+  <script src="/assets/js/shared.js?v=d4e1a0b7" defer></script>
+  <script src="/assets/js/crop.js?v=d4e1a0b7" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17"/><rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" stroke="none"/></svg>
+        <span>Plainframe</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/compress/">Compress</a>
+        <a href="/resize/">Resize</a>
+        <a href="/crop/" aria-current="page">Crop</a>
+        <a href="/convert/">Convert</a>
+        <a href="/heic-to-jpg/">HEIC to JPG</a>
+        <a href="/webp-to-jpg/">WebP to JPG</a>
+      </nav>
+      <a class="lang-switch" href="/crop/" hreflang="ar" lang="ar">العربية</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow">Crop</p>
+        <h1>Crop to a frame, or draw the frame yourself</h1>
+        <p class="lede">Drag the selection over the part you want to keep. Choose a fixed ratio when the image has to fit a square post, a story or a wide banner. The preview updates as you drag. JPG, PNG and WebP up to 25 MB.</p>
+      </div>
+<section class="panel" data-tool="crop" aria-label="Tool">
+        <div class="dropzone" data-drop>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16.5V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 15.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+          <p class="drop-title">Drop an image here</p>
+          <p class="drop-hint">JPG, PNG or WebP · up to 25 MB</p>
+          <button class="btn btn-secondary" type="button" data-pick>Choose file</button>
+          <input class="visually-hidden" type="file" data-files accept="image/jpeg,image/png,image/webp">
+        </div>
+        <p class="file-facts" data-file-meta></p>
+        <div class="crop-layout">
+          <div>
+            <div class="crop-stage-wrap">
+              <p class="empty-state" data-stage-empty>Add an image to start.</p>
+              <canvas class="crop-stage" data-stage tabindex="0" aria-label="Crop area" aria-describedby="crop-help" hidden></canvas>
+            </div>
+            <p class="hint" id="crop-help">Drag inside the selection to move it, drag a corner to resize it. Arrow keys move it; hold Shift for 10 px steps.</p>
+          </div>
+          <div class="crop-side">
+            <fieldset>
+              <legend>Ratio</legend>
+              <div class="ratio-group">
+                <button class="ratio-btn" type="button" data-ratio="0" aria-pressed="true">Free</button>
+                <button class="ratio-btn" type="button" data-ratio="1" aria-pressed="false">1:1</button>
+                <button class="ratio-btn" type="button" data-ratio="0.8" aria-pressed="false">4:5</button>
+                <button class="ratio-btn" type="button" data-ratio="1.7777778" aria-pressed="false">16:9</button>
+                <button class="ratio-btn" type="button" data-ratio="0.5625" aria-pressed="false">9:16</button>
+              </div>
+            </fieldset>
+            <div>
+              <p class="field-label">Preview</p>
+              <div class="preview-frame">
+                <p class="empty-state" data-preview-empty>The cropped result appears here.</p>
+                <canvas data-preview hidden role="img" aria-label="Preview"></canvas>
+              </div>
+              <p class="preview-caption">Selection <span class="crop-readout" data-readout>—</span></p>
+            </div>
+            <button class="btn btn-primary" type="button" data-download disabled>Download crop</button>
+            <button class="btn btn-secondary" type="button" data-reset disabled>Reset selection</button>
+          </div>
+        </div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <p class="status status-error" data-error role="alert" hidden></p>
+      </section>
+
+      <section class="section" aria-labelledby="steps-heading">
+        <div class="section-head">
+          <h2 id="steps-heading">How to use it</h2>
+        </div>
+        <ol class="steps">
+          <li>Add an image. It appears on the stage with a frame around the whole picture.</li>
+          <li>Choose Free, or a ratio such as 1:1, 4:5, 16:9 or 9:16.</li>
+          <li>Drag inside the frame to move it, or drag an edge or corner to change its size.</li>
+          <li>Check the preview on the side, then press Crop and download the file.</li>
+        </ol>
+      </section>
+      <section class="section" aria-labelledby="faq-heading">
+        <div class="section-head">
+          <h2 id="faq-heading">Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Does cropping cut pixels or hide them?</summary>
+            <div class="faq-body"><p>It removes them. The new file contains only the area inside the frame, at full resolution.</p></div>
+          </details>
+          <details>
+            <summary>Can I crop and then resize in one pass?</summary>
+            <div class="faq-body"><p>Not on this page. Crop here, then open the Resize tool with the new file. Two steps keep each change easy to check.</p></div>
+          </details>
+          <details>
+            <summary>What does the ratio lock do?</summary>
+            <div class="faq-body"><p>It keeps the frame at 1:1, 4:5, 16:9 or 9:16 while you drag, so the result fits that format without a second crop.</p></div>
+          </details>
+          <details>
+            <summary>Is the original photo changed?</summary>
+            <div class="faq-body"><p>No. The crop is written to a new file. Your original stays in your folder.</p></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17"/><rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" stroke="none"/></svg>
+          <span>Plainframe</span>
+        </a>
+        <p>Image tools that run in your browser. Files never leave your device.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Tools</h2>
+        <ul class="footer-list"><li><a href="/compress/">Compress</a></li><li><a href="/resize/">Resize</a></li><li><a href="/crop/">Crop</a></li><li><a href="/convert/">Convert</a></li><li><a href="/heic-to-jpg/">HEIC to JPG</a></li><li><a href="/webp-to-jpg/">WebP to JPG</a></li></ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Site</h2>
+        <ul class="footer-list"><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p dir="ltr">© 2026 Plainframe</p>
+      <p>No accounts. No uploads. No analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

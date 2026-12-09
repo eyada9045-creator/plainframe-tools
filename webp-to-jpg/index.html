@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convert WebP to JPG or PNG, keep transparency</title>
+  <meta name="description" content="Convert WebP images to JPG or PNG in your browser. Batches of 20 files, 25 MB each, transparency kept in PNG, quality control for JPG.">
+  <link rel="canonical" href="https://plainframe-tools.pages.dev/webp-to-jpg/">
+  <link rel="alternate" hreflang="en" href="https://plainframe-tools.pages.dev/webp-to-jpg/">
+  <link rel="alternate" hreflang="ar" href="https://plainframe-tools.pages.dev/ar/webp-to-jpg/">
+  <link rel="alternate" hreflang="x-default" href="https://plainframe-tools.pages.dev/webp-to-jpg/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Plainframe">
+  <meta property="og:title" content="Convert WebP to JPG or PNG, keep transparency">
+  <meta property="og:description" content="Convert WebP images to JPG or PNG in your browser. Batches of 20 files, 25 MB each, transparency kept in PNG, quality control for JPG.">
+  <meta property="og:url" content="https://plainframe-tools.pages.dev/webp-to-jpg/">
+  <meta property="og:image" content="https://plainframe-tools.pages.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convert WebP to JPG or PNG, keep transparency">
+  <meta name="twitter:description" content="Convert WebP images to JPG or PNG in your browser. Batches of 20 files, 25 MB each, transparency kept in PNG, quality control for JPG.">
+  <meta name="twitter:image" content="https://plainframe-tools.pages.dev/assets/og-image.png">
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121410" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v=d4e1a0b7">
+  <script src="/assets/js/shared.js?v=d4e1a0b7" defer></script>
+  <script src="/assets/js/webp.js?v=d4e1a0b7" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17"/><rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" stroke="none"/></svg>
+        <span>Plainframe</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/compress/">Compress</a>
+        <a href="/resize/">Resize</a>
+        <a href="/crop/">Crop</a>
+        <a href="/convert/">Convert</a>
+        <a href="/heic-to-jpg/">HEIC to JPG</a>
+        <a href="/webp-to-jpg/" aria-current="page">WebP to JPG</a>
+      </nav>
+      <a class="lang-switch" href="/webp-to-jpg/" hreflang="ar" lang="ar">العربية</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow">WebP to JPG</p>
+        <h1>Convert WebP images to JPG or PNG</h1>
+        <p class="lede">WebP is small on the web, but some programs and print services still ask for JPG or PNG. This page reads WebP in the browser and writes the format you choose. Choose PNG to keep a see-through background. Up to 20 files of 25 MB.</p>
+      </div>
+      <section class="panel" data-tool="webp" aria-label="Tool">
+        <div class="dropzone" data-drop>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 19.5l5-6 3.5 4 3-3.5 5.5 5.5z"/><circle cx="8.5" cy="7.5" r="1.6"/><path d="M20.5 4.5v15h-17v-15z"/></svg>
+          <p class="drop-title">Drop WebP images here</p>
+          <p class="drop-hint">WebP · up to 25 MB each · 20 files</p>
+          <button class="btn btn-secondary" type="button" data-pick>Choose files</button>
+          <input class="visually-hidden" type="file" data-files accept=".webp,image/webp" multiple>
+        </div>
+        <div class="controls controls-split">
+          <fieldset>
+            <legend>Settings</legend>
+            <div class="field">
+              <label for="webp-format">Output format</label>
+              <select id="webp-format" data-format>
+                <option value="image/jpeg" selected>JPEG (JPG)</option>
+                <option value="image/png">PNG, keeps transparency</option>
+              </select>
+              <p class="hint">Choose PNG when the image has a see-through background. JPG fills that area with white.</p>
+            </div>
+            <div class="field" data-quality-field>
+              <label for="webp-quality">Quality <output for="webp-quality" data-quality-output>90%</output></label>
+              <input type="range" id="webp-quality" data-quality min="10" max="100" step="5" value="90">
+              <p class="hint">JPG only. The setting is ignored for PNG, which is lossless.</p>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>About the files</legend>
+            <p class="note">An animated WebP keeps only its first frame, because the canvas holds one still image. The original file is never changed.</p>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-run disabled>Convert files</button>
+          <button class="btn btn-secondary" type="button" data-clear disabled>Clear</button>
+          <span class="file-facts" data-selection aria-live="polite"></span>
+        </div>
+        <div class="progress-block">
+          <div class="progress" data-progress role="progressbar" aria-label="Processing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+            <span class="progress-fill" data-progress-fill></span>
+          </div>
+          <p class="progress-text" data-progress-text hidden></p>
+        </div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <p class="status status-error" data-error role="alert" hidden></p>
+        <section class="results" data-results hidden aria-label="Results">
+          <div class="results-head">
+            <h3>Results</h3>
+            <p class="results-summary" data-summary></p>
+            <button class="btn btn-quiet" type="button" data-download-all hidden>Download all</button>
+          </div>
+          <ul class="filelist" data-list></ul>
+        </section>
+      </section>
+
+      <section class="section" aria-labelledby="steps-heading">
+        <div class="section-head">
+          <h2 id="steps-heading">How to use it</h2>
+        </div>
+        <ol class="steps">
+          <li>Add one or more WebP files, up to 20 and 25 MB each.</li>
+          <li>Choose JPG or PNG as the output.</li>
+          <li>Set the quality if you chose JPG. PNG keeps every pixel and any transparency.</li>
+          <li>Press Convert and download the results.</li>
+        </ol>
+      </section>
+      <section class="section" aria-labelledby="faq-heading">
+        <div class="section-head">
+          <h2 id="faq-heading">Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Will a transparent WebP stay transparent?</summary>
+            <div class="faq-body"><p>Yes, if you choose PNG. JPG has no alpha channel, so a transparent background becomes white in a JPG.</p></div>
+          </details>
+          <details>
+            <summary>Does the WebP stay animated?</summary>
+            <div class="faq-body"><p>No. Only the first frame is decoded, because the canvas holds a single still image. Use the original file if the animation matters.</p></div>
+          </details>
+          <details>
+            <summary>Is the JPG smaller than the WebP?</summary>
+            <div class="faq-body"><p>Often it is larger, because WebP compresses better. Convert only when a program or a service needs JPG.</p></div>
+          </details>
+          <details>
+            <summary>Can I convert many files at once?</summary>
+            <div class="faq-body"><p>Yes, up to 20 files of 25 MB each, processed one after another in this tab.</p></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17"/><rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" stroke="none"/></svg>
+          <span>Plainframe</span>
+        </a>
+        <p>Image tools that run in your browser. Files never leave your device.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Tools</h2>
+        <ul class="footer-list"><li><a href="/compress/">Compress</a></li><li><a href="/resize/">Resize</a></li><li><a href="/crop/">Crop</a></li><li><a href="/convert/">Convert</a></li><li><a href="/heic-to-jpg/">HEIC to JPG</a></li><li><a href="/webp-to-jpg/">WebP to JPG</a></li></ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Site</h2>
+        <ul class="footer-list"><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p dir="ltr">© 2026 Plainframe</p>
+      <p>No accounts. No uploads. No analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

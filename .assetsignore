@@ -1,0 +1,5 @@
+# Keep build sources and tests out of the deployed site.
+build
+test
+.assetsignore
+README.md

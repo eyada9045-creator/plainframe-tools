@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy: your images never leave your device</title>
+  <meta name="description" content="Plainframe processes every image in your browser. This page lists every request the site makes: its own files and the two Google Fonts hosts. No analytics.">
+  <link rel="canonical" href="https://plainframe-tools.pages.dev/privacy/">
+  <link rel="alternate" hreflang="en" href="https://plainframe-tools.pages.dev/privacy/">
+  <link rel="alternate" hreflang="ar" href="https://plainframe-tools.pages.dev/ar/privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://plainframe-tools.pages.dev/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Plainframe">
+  <meta property="og:title" content="Privacy: your images never leave your device">
+  <meta property="og:description" content="Plainframe processes every image in your browser. This page lists every request the site makes: its own files and the two Google Fonts hosts. No analytics.">
+  <meta property="og:url" content="https://plainframe-tools.pages.dev/privacy/">
+  <meta property="og:image" content="https://plainframe-tools.pages.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy: your images never leave your device">
+  <meta name="twitter:description" content="Plainframe processes every image in your browser. This page lists every request the site makes: its own files and the two Google Fonts hosts. No analytics.">
+  <meta name="twitter:image" content="https://plainframe-tools.pages.dev/assets/og-image.png">
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121410" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v=d4e1a0b7">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17"/><rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" stroke="none"/></svg>
+        <span>Plainframe</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/compress/">Compress</a>
+        <a href="/resize/">Resize</a>
+        <a href="/crop/">Crop</a>
+        <a href="/convert/">Convert</a>
+        <a href="/heic-to-jpg/">HEIC to JPG</a>
+        <a href="/webp-to-jpg/">WebP to JPG</a>
+      </nav>
+      <a class="lang-switch" href="/privacy/" hreflang="ar" lang="ar">العربية</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow">Privacy</p>
+        <h1>Your images never leave your device</h1>
+        <p class="lede">Plainframe has no server that receives images. The browser reads the file you pick, works on it in memory, and writes a new file back to your disk. This page lists every network request the site makes, so you can check the claim yourself.</p>
+      </div>
+      <div class="prose">
+
+<h2>What happens to a file</h2>
+<p>When you choose a file, the browser reads it from your disk into memory. The tool draws it on a canvas, makes the change you asked for, and encodes a new file. That new file is held in memory until you download it. No part of it is sent over the network.</p>
+<h2>What the site loads</h2>
+<p>These are the only network requests a page makes:</p>
+<ul>
+<li><strong>This site's own files</strong>, from plainframe-tools.pages.dev: the HTML page, one CSS file, one or two JavaScript files, the icons and, if you opened it, the link preview image.</li>
+<li><strong>Google Fonts</strong>: fonts.googleapis.com serves the stylesheet, fonts.gstatic.com serves the font files (Inter and IBM Plex Sans Arabic). Google receives your IP address and browser details when the fonts load.</li>
+<li><strong>The HEIC decoder</strong>, on the HEIC page only: a 2 MB JavaScript file from this site, which contains the decoder and its WebAssembly code. No other page loads it.</li>
+</ul>
+<h2>What the site does not do</h2>
+<ul>
+<li>No image is uploaded. There is no server that accepts images.</li>
+<li>No analytics, no tracking pixels, no advertising and no cookies.</li>
+<li>No account, no sign-in and no profile. The site cannot tell who you are.</li>
+<li>Nothing you process is stored on a server, because it never reaches one.</li>
+</ul>
+<h2>Your browser's own records</h2>
+<p>The browser keeps its history, cache and downloads in the usual way. Those records are on your device and Plainframe does not see them.</p>
+<h2>Removing the fonts request</h2>
+<p>If you block requests to Google Fonts, the pages fall back to the system font. The tools keep working. A browser extension that blocks third-party requests is enough.</p>
+
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17"/><rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" stroke="none"/></svg>
+          <span>Plainframe</span>
+        </a>
+        <p>Image tools that run in your browser. Files never leave your device.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Tools</h2>
+        <ul class="footer-list"><li><a href="/compress/">Compress</a></li><li><a href="/resize/">Resize</a></li><li><a href="/crop/">Crop</a></li><li><a href="/convert/">Convert</a></li><li><a href="/heic-to-jpg/">HEIC to JPG</a></li><li><a href="/webp-to-jpg/">WebP to JPG</a></li></ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Site</h2>
+        <ul class="footer-list"><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p dir="ltr">© 2026 Plainframe</p>
+      <p>No accounts. No uploads. No analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

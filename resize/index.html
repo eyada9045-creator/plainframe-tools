@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resize an image to exact pixels or a percentage</title>
+  <meta name="description" content="Set the width and height of a JPG, PNG or WebP image in pixels or percent. Aspect ratio locked by default, presets for common and social sizes.">
+  <link rel="canonical" href="https://plainframe-tools.pages.dev/resize/">
+  <link rel="alternate" hreflang="en" href="https://plainframe-tools.pages.dev/resize/">
+  <link rel="alternate" hreflang="ar" href="https://plainframe-tools.pages.dev/ar/resize/">
+  <link rel="alternate" hreflang="x-default" href="https://plainframe-tools.pages.dev/resize/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Plainframe">
+  <meta property="og:title" content="Resize an image to exact pixels or a percentage">
+  <meta property="og:description" content="Set the width and height of a JPG, PNG or WebP image in pixels or percent. Aspect ratio locked by default, presets for common and social sizes.">
+  <meta property="og:url" content="https://plainframe-tools.pages.dev/resize/">
+  <meta property="og:image" content="https://plainframe-tools.pages.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Resize an image to exact pixels or a percentage">
+  <meta name="twitter:description" content="Set the width and height of a JPG, PNG or WebP image in pixels or percent. Aspect ratio locked by default, presets for common and social sizes.">
+  <meta name="twitter:image" content="https://plainframe-tools.pages.dev/assets/og-image.png">
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121410" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v=d4e1a0b7">
+  <script src="/assets/js/shared.js?v=d4e1a0b7" defer></script>
+  <script src="/assets/js/resize.js?v=d4e1a0b7" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17"/><rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" stroke="none"/></svg>
+        <span>Plainframe</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/compress/">Compress</a>
+        <a href="/resize/" aria-current="page">Resize</a>
+        <a href="/crop/">Crop</a>
+        <a href="/convert/">Convert</a>
+        <a href="/heic-to-jpg/">HEIC to JPG</a>
+        <a href="/webp-to-jpg/">WebP to JPG</a>
+      </nav>
+      <a class="lang-switch" href="/resize/" hreflang="ar" lang="ar">العربية</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow">Resize</p>
+        <h1>Resize an image to the exact size you need</h1>
+        <p class="lede">Type a width and height, or scale by percentage. The aspect ratio stays locked until you turn it off, so faces and shapes do not stretch. Presets cover common screen and social sizes. JPG, PNG and WebP up to 25 MB.</p>
+      </div>
+<section class="panel" data-tool="resize" aria-label="Tool">
+        <div class="dropzone" data-drop>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16.5V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 15.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+          <p class="drop-title">Drop an image here</p>
+          <p class="drop-hint">JPG, PNG or WebP · up to 25 MB</p>
+          <button class="btn btn-secondary" type="button" data-pick>Choose file</button>
+          <input class="visually-hidden" type="file" data-files accept="image/jpeg,image/png,image/webp">
+        </div>
+        <p class="file-facts" data-file-meta></p>
+        <div class="controls controls-split">
+          <fieldset>
+            <legend>Dimensions</legend>
+            <div class="segmented">
+              <label><input type="radio" name="resize-unit" value="px" checked> Pixels</label>
+              <label><input type="radio" name="resize-unit" value="percent"> Percent</label>
+            </div>
+            <div class="input-row" data-pixel-fields>
+              <div class="field">
+                <label for="resize-width">Width (px)</label>
+                <input type="number" id="resize-width" data-width min="1" max="12000" step="1" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="resize-height">Height (px)</label>
+                <input type="number" id="resize-height" data-height min="1" max="12000" step="1" inputmode="numeric">
+              </div>
+            </div>
+            <div class="field" data-percent-field hidden>
+              <label for="resize-percent">Scale (%)</label>
+              <input type="number" id="resize-percent" data-percent min="1" max="400" step="1" value="100" inputmode="numeric">
+            </div>
+            <p class="check">
+              <input type="checkbox" id="resize-lock" data-lock checked>
+              <label for="resize-lock">Lock aspect ratio</label>
+            </p>
+            <p class="hint">Largest output: 12000 px on a side.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Presets</legend>
+            <div class="field">
+              <label for="resize-preset">Presets</label>
+              <select id="resize-preset" data-preset>
+                <option value="original">Original size</option>
+                <option value="1080x1080">Square post — 1080 × 1080</option>
+                <option value="1080x1350">Portrait post — 1080 × 1350</option>
+                <option value="1080x1920">Story — 1080 × 1920</option>
+                <option value="1920x1080">16:9 — 1920 × 1080</option>
+                <option value="1200x630">Link preview — 1200 × 630</option>
+                <option value="800x800">Small square — 800 × 800</option>
+              </select>
+            </div>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-download disabled>Download image</button>
+          <button class="btn btn-secondary" type="button" data-reset disabled>Reset</button>
+        </div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <p class="status status-error" data-error role="alert" hidden></p>
+        <section class="results" aria-label="Preview">
+          <div class="results-head">
+            <h3>Preview</h3>
+          </div>
+          <div class="preview-frame">
+            <p class="empty-state" data-empty>No image yet. Add one above and the preview appears here.</p>
+            <canvas data-preview hidden role="img" aria-label="Preview"></canvas>
+          </div>
+          <p class="preview-caption" data-caption></p>
+        </section>
+      </section>
+      <p class="note">The preview shows the actual output pixels. The size under it is measured by encoding the file, not estimated.</p>
+
+      <section class="section" aria-labelledby="steps-heading">
+        <div class="section-head">
+          <h2 id="steps-heading">How to use it</h2>
+        </div>
+        <ol class="steps">
+          <li>Add a JPG, PNG or WebP file, up to 25 MB.</li>
+          <li>Type the width and height in pixels, or choose a preset. Keep Lock ratio on to hold the shape.</li>
+          <li>Switch to percent if you want the image scaled by a share of its current size.</li>
+          <li>Press Resize, check the preview, then download the new file.</li>
+        </ol>
+      </section>
+      <section class="section" aria-labelledby="faq-heading">
+        <div class="section-head">
+          <h2 id="faq-heading">Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>What happens if I turn the ratio lock off?</summary>
+            <div class="faq-body"><p>The width and height become independent, and the image is stretched to fit the numbers you type. Use it only when you mean it.</p></div>
+          </details>
+          <details>
+            <summary>Does resizing up make a photo sharper?</summary>
+            <div class="faq-body"><p>No. A larger image cannot gain detail that was not there. Resizing up only spreads the same pixels over more space, so keep the original if you need it later.</p></div>
+          </details>
+          <details>
+            <summary>Which preset should I choose?</summary>
+            <div class="faq-body"><p>Pick the preset that matches where the image will appear, for example 1200 × 630 for a link preview or 1080 × 1080 for a square post.</p></div>
+          </details>
+          <details>
+            <summary>Is the file format kept?</summary>
+            <div class="faq-body"><p>Yes, unless you change the output format. Resizing never adds a new compression step of its own.</p></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17"/><rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" stroke="none"/></svg>
+          <span>Plainframe</span>
+        </a>
+        <p>Image tools that run in your browser. Files never leave your device.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Tools</h2>
+        <ul class="footer-list"><li><a href="/compress/">Compress</a></li><li><a href="/resize/">Resize</a></li><li><a href="/crop/">Crop</a></li><li><a href="/convert/">Convert</a></li><li><a href="/heic-to-jpg/">HEIC to JPG</a></li><li><a href="/webp-to-jpg/">WebP to JPG</a></li></ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Site</h2>
+        <ul class="footer-list"><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p dir="ltr">© 2026 Plainframe</p>
+      <p>No accounts. No uploads. No analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

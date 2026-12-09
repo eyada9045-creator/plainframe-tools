@@ -1,0 +1,43 @@
+<section class="panel" data-tool="crop" aria-label="Tool">
+        <div class="dropzone" data-drop>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16.5V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 15.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+          <p class="drop-title">Drop an image here</p>
+          <p class="drop-hint">JPG, PNG or WebP · up to 25 MB</p>
+          <button class="btn btn-secondary" type="button" data-pick>Choose file</button>
+          <input class="visually-hidden" type="file" data-files accept="image/jpeg,image/png,image/webp">
+        </div>
+        <p class="file-facts" data-file-meta></p>
+        <div class="crop-layout">
+          <div>
+            <div class="crop-stage-wrap">
+              <p class="empty-state" data-stage-empty>Add an image to start.</p>
+              <canvas class="crop-stage" data-stage tabindex="0" aria-label="Crop area" aria-describedby="crop-help" hidden></canvas>
+            </div>
+            <p class="hint" id="crop-help">Drag inside the selection to move it, drag a corner to resize it. Arrow keys move it; hold Shift for 10 px steps.</p>
+          </div>
+          <div class="crop-side">
+            <fieldset>
+              <legend>Ratio</legend>
+              <div class="ratio-group">
+                <button class="ratio-btn" type="button" data-ratio="0" aria-pressed="true">Free</button>
+                <button class="ratio-btn" type="button" data-ratio="1" aria-pressed="false">1:1</button>
+                <button class="ratio-btn" type="button" data-ratio="0.8" aria-pressed="false">4:5</button>
+                <button class="ratio-btn" type="button" data-ratio="1.7777778" aria-pressed="false">16:9</button>
+                <button class="ratio-btn" type="button" data-ratio="0.5625" aria-pressed="false">9:16</button>
+              </div>
+            </fieldset>
+            <div>
+              <p class="field-label">Preview</p>
+              <div class="preview-frame">
+                <p class="empty-state" data-preview-empty>The cropped result appears here.</p>
+                <canvas data-preview hidden role="img" aria-label="Preview"></canvas>
+              </div>
+              <p class="preview-caption">Selection <span class="crop-readout" data-readout>—</span></p>
+            </div>
+            <button class="btn btn-primary" type="button" data-download disabled>Download crop</button>
+            <button class="btn btn-secondary" type="button" data-reset disabled>Reset selection</button>
+          </div>
+        </div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <p class="status status-error" data-error role="alert" hidden></p>
+      </section>

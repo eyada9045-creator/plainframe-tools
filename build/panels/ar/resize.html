@@ -1,0 +1,70 @@
+<section class="panel" data-tool="resize" aria-label="الأداة">
+        <div class="dropzone" data-drop>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16.5V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 15.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+          <p class="drop-title">أفلت صورة هنا</p>
+          <p class="drop-hint">JPG أو PNG أو WebP · حتى 25 ميغابايت</p>
+          <button class="btn btn-secondary" type="button" data-pick>اختيار ملف</button>
+          <input class="visually-hidden" type="file" data-files accept="image/jpeg,image/png,image/webp">
+        </div>
+        <p class="file-facts" data-file-meta></p>
+        <div class="controls controls-split">
+          <fieldset>
+            <legend>الأبعاد</legend>
+            <div class="segmented">
+              <label><input type="radio" name="resize-unit" value="px" checked> بكسل</label>
+              <label><input type="radio" name="resize-unit" value="percent"> نسبة مئوية</label>
+            </div>
+            <div class="input-row" data-pixel-fields>
+              <div class="field">
+                <label for="resize-width">العرض (بكسل)</label>
+                <input type="number" id="resize-width" data-width min="1" max="12000" step="1" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="resize-height">الارتفاع (بكسل)</label>
+                <input type="number" id="resize-height" data-height min="1" max="12000" step="1" inputmode="numeric">
+              </div>
+            </div>
+            <div class="field" data-percent-field hidden>
+              <label for="resize-percent">المقياس (%)</label>
+              <input type="number" id="resize-percent" data-percent min="1" max="400" step="1" value="100" inputmode="numeric">
+            </div>
+            <p class="check">
+              <input type="checkbox" id="resize-lock" data-lock checked>
+              <label for="resize-lock">تثبيت نسبة العرض إلى الارتفاع</label>
+            </p>
+            <p class="hint">أكبر مقاس للإخراج: 12000 بكسل في أطول جانب.</p>
+          </fieldset>
+          <fieldset>
+            <legend>مقاسات جاهزة</legend>
+            <div class="field">
+              <label for="resize-preset">مقاسات جاهزة</label>
+              <select id="resize-preset" data-preset>
+                <option value="original">الحجم الأصلي</option>
+                <option value="1080x1080">منشور مربع — 1080 × 1080</option>
+                <option value="1080x1350">منشور طولي — 1080 × 1350</option>
+                <option value="1080x1920">ستوري — 1080 × 1920</option>
+                <option value="1920x1080">16:9 — 1920 × 1080</option>
+                <option value="1200x630">معاينة رابط — 1200 × 630</option>
+                <option value="800x800">مربع صغير — 800 × 800</option>
+              </select>
+            </div>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-download disabled>تنزيل الصورة</button>
+          <button class="btn btn-secondary" type="button" data-reset disabled>إعادة الضبط</button>
+        </div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <p class="status status-error" data-error role="alert" hidden></p>
+        <section class="results" aria-label="المعاينة">
+          <div class="results-head">
+            <h3>المعاينة</h3>
+          </div>
+          <div class="preview-frame">
+            <p class="empty-state" data-empty>لا توجد صورة بعد. أضف صورة أعلاه وستظهر المعاينة هنا.</p>
+            <canvas data-preview hidden role="img" aria-label="المعاينة"></canvas>
+          </div>
+          <p class="preview-caption" data-caption></p>
+        </section>
+      </section>
+      <p class="note">المعاينة تعرض بكسلات الإخراج الفعلية، والحجم أسفلها مقيس بترميز الملف لا مقدَّرًا.</p>

@@ -1,0 +1,52 @@
+      <section class="panel" data-tool="webp" aria-label="الأداة">
+        <div class="dropzone" data-drop>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 19.5l5-6 3.5 4 3-3.5 5.5 5.5z"/><circle cx="8.5" cy="7.5" r="1.6"/><path d="M20.5 4.5v15h-17v-15z"/></svg>
+          <p class="drop-title">أفلت صور WebP هنا</p>
+          <p class="drop-hint">WebP · حتى 25 ميغابايت · 20 ملفًا</p>
+          <button class="btn btn-secondary" type="button" data-pick>اختيار الملفات</button>
+          <input class="visually-hidden" type="file" data-files accept=".webp,image/webp" multiple>
+        </div>
+        <div class="controls controls-split">
+          <fieldset>
+            <legend>الإعدادات</legend>
+            <div class="field">
+              <label for="webp-format">صيغة الناتج</label>
+              <select id="webp-format" data-format>
+                <option value="image/jpeg" selected>JPEG (JPG)</option>
+                <option value="image/png">PNG مع الحفاظ على الشفافية</option>
+              </select>
+              <p class="hint">اختر PNG إذا كانت الصورة ذات خلفية شفافة. JPG يملأ تلك المساحة باللون الأبيض.</p>
+            </div>
+            <div class="field" data-quality-field>
+              <label for="webp-quality">الجودة <output for="webp-quality" data-quality-output>90%</output></label>
+              <input type="range" id="webp-quality" data-quality min="10" max="100" step="5" value="90">
+              <p class="hint">تنطبق على JPG فقط. تُهمَل القيمة في PNG لأنه بلا فقدان.</p>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>عن الملفات</legend>
+            <p class="note">صورة WebP المتحركة تحتفظ بإطارها الأول فقط، لأن Canvas يحمل صورة ثابتة واحدة. الملف الأصلي لا يتغيّر.</p>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-run disabled>تحويل الملفات</button>
+          <button class="btn btn-secondary" type="button" data-clear disabled>مسح</button>
+          <span class="file-facts" data-selection aria-live="polite"></span>
+        </div>
+        <div class="progress-block">
+          <div class="progress" data-progress role="progressbar" aria-label="تقدم المعالجة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+            <span class="progress-fill" data-progress-fill></span>
+          </div>
+          <p class="progress-text" data-progress-text hidden></p>
+        </div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <p class="status status-error" data-error role="alert" hidden></p>
+        <section class="results" data-results hidden aria-label="النتائج">
+          <div class="results-head">
+            <h3>النتائج</h3>
+            <p class="results-summary" data-summary></p>
+            <button class="btn btn-quiet" type="button" data-download-all hidden>تنزيل الكل</button>
+          </div>
+          <ul class="filelist" data-list></ul>
+        </section>
+      </section>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convert iPhone HEIC to JPG or PNG on your device</title>
+  <meta name="description" content="Turn iPhone HEIC and HEIF photos into JPG or PNG in your browser. Batch of 20 files, 25 MB each, quality control, orientation kept. No upload.">
+  <link rel="canonical" href="https://plainframe-tools.pages.dev/heic-to-jpg/">
+  <link rel="alternate" hreflang="en" href="https://plainframe-tools.pages.dev/heic-to-jpg/">
+  <link rel="alternate" hreflang="ar" href="https://plainframe-tools.pages.dev/ar/heic-to-jpg/">
+  <link rel="alternate" hreflang="x-default" href="https://plainframe-tools.pages.dev/heic-to-jpg/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Plainframe">
+  <meta property="og:title" content="Convert iPhone HEIC to JPG or PNG on your device">
+  <meta property="og:description" content="Turn iPhone HEIC and HEIF photos into JPG or PNG in your browser. Batch of 20 files, 25 MB each, quality control, orientation kept. No upload.">
+  <meta property="og:url" content="https://plainframe-tools.pages.dev/heic-to-jpg/">
+  <meta property="og:image" content="https://plainframe-tools.pages.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convert iPhone HEIC to JPG or PNG on your device">
+  <meta name="twitter:description" content="Turn iPhone HEIC and HEIF photos into JPG or PNG in your browser. Batch of 20 files, 25 MB each, quality control, orientation kept. No upload.">
+  <meta name="twitter:image" content="https://plainframe-tools.pages.dev/assets/og-image.png">
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121410" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v=d4e1a0b7">
+  <script src="/assets/js/shared.js?v=d4e1a0b7" defer></script>
+  <script src="/assets/vendor/libheif.js?v=d4e1a0b7" defer></script>
+  <script src="/assets/js/heic.js?v=d4e1a0b7" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17"/><rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" stroke="none"/></svg>
+        <span>Plainframe</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/compress/">Compress</a>
+        <a href="/resize/">Resize</a>
+        <a href="/crop/">Crop</a>
+        <a href="/convert/">Convert</a>
+        <a href="/heic-to-jpg/" aria-current="page">HEIC to JPG</a>
+        <a href="/webp-to-jpg/">WebP to JPG</a>
+      </nav>
+      <a class="lang-switch" href="/heic-to-jpg/" hreflang="ar" lang="ar">العربية</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow">HEIC to JPG</p>
+        <h1>Turn iPhone HEIC photos into JPG or PNG</h1>
+        <p class="lede">iPhones save photos as HEIC, a format most websites and older programs do not open. This page reads those files in the browser with a decoder stored on this site, and writes JPG or PNG. The photo keeps its orientation. Up to 20 files of 25 MB.</p>
+      </div>
+      <section class="panel" data-tool="heic" aria-label="Tool">
+        <div class="dropzone" data-drop>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 8.5h3l1.2-2h6.6l1.2 2h3v10h-15z"/><circle cx="12" cy="13" r="3.2"/></svg>
+          <p class="drop-title">Drop HEIC photos here</p>
+          <p class="drop-hint">HEIC or HEIF · up to 25 MB each · 20 files</p>
+          <button class="btn btn-secondary" type="button" data-pick>Choose files</button>
+          <input class="visually-hidden" type="file" data-files accept=".heic,.heif,image/heic,image/heif,image/heic-sequence" multiple>
+        </div>
+        <div class="controls controls-split">
+          <fieldset>
+            <legend>Output</legend>
+            <div class="field">
+              <label for="heic-format">Output format</label>
+              <select id="heic-format" data-format>
+                <option value="image/jpeg" selected>JPEG (JPG)</option>
+                <option value="image/png">PNG</option>
+              </select>
+              <p class="hint">JPG opens in almost everything. PNG keeps every pixel, and the file is larger.</p>
+            </div>
+            <div class="field" data-quality-field>
+              <label for="heic-quality">Quality <output for="heic-quality" data-quality-output>90%</output></label>
+              <input type="range" id="heic-quality" data-quality min="50" max="100" step="5" value="90">
+              <p class="hint">90 or more for photos you may print. Lower values make a smaller file for sending.</p>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Before you start</legend>
+            <p class="note">The decoder is a 2 MB file that loads with this page. The first photo can take a moment while it starts. Live Photos save a still image and a short video; only the still image is converted.</p>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-run disabled>Convert photos</button>
+          <button class="btn btn-secondary" type="button" data-clear disabled>Clear</button>
+          <span class="file-facts" data-selection aria-live="polite"></span>
+        </div>
+        <div class="progress-block">
+          <div class="progress" data-progress role="progressbar" aria-label="Processing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+            <span class="progress-fill" data-progress-fill></span>
+          </div>
+          <p class="progress-text" data-progress-text hidden></p>
+        </div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <p class="status status-error" data-error role="alert" hidden></p>
+        <section class="results" data-results hidden aria-label="Results">
+          <div class="results-head">
+            <h3>Results</h3>
+            <p class="results-summary" data-summary></p>
+            <button class="btn btn-quiet" type="button" data-download-all hidden>Download all</button>
+          </div>
+          <ul class="filelist" data-list></ul>
+        </section>
+      </section>
+
+      <section class="section" aria-labelledby="steps-heading">
+        <div class="section-head">
+          <h2 id="steps-heading">How to use it</h2>
+        </div>
+        <ol class="steps">
+          <li>Add HEIC or HEIF files from your phone or computer, up to 20 at once.</li>
+          <li>Choose JPG for small files that open anywhere, or PNG for a lossless copy.</li>
+          <li>Set the quality. It applies to JPG only, because PNG is lossless.</li>
+          <li>Press Convert, then download each photo. The original file is untouched.</li>
+        </ol>
+      </section>
+      <section class="section" aria-labelledby="faq-heading">
+        <div class="section-head">
+          <h2 id="faq-heading">Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Why do my photos not open in other programs?</summary>
+            <div class="faq-body"><p>The iPhone saves photos as HEIC by default. Windows before 11, many websites and some older editors cannot read it. A JPG copy opens everywhere.</p></div>
+          </details>
+          <details>
+            <summary>Does the decoder send my photo anywhere?</summary>
+            <div class="faq-body"><p>No. The decoder file is part of this site and runs in the tab. The image data stays in memory on your device.</p></div>
+          </details>
+          <details>
+            <summary>Is the photo orientation kept?</summary>
+            <div class="faq-body"><p>Yes. The rotation stored in the HEIC file is applied, so a portrait photo stays upright instead of appearing on its side.</p></div>
+          </details>
+          <details>
+            <summary>Does a JPG copy lose quality?</summary>
+            <div class="faq-body"><p>A little, because JPG is lossy. The copy is made once from the decoded photo, so pick a quality of 90 or more if the photo matters.</p></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17"/><rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" stroke="none"/></svg>
+          <span>Plainframe</span>
+        </a>
+        <p>Image tools that run in your browser. Files never leave your device.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Tools</h2>
+        <ul class="footer-list"><li><a href="/compress/">Compress</a></li><li><a href="/resize/">Resize</a></li><li><a href="/crop/">Crop</a></li><li><a href="/convert/">Convert</a></li><li><a href="/heic-to-jpg/">HEIC to JPG</a></li><li><a href="/webp-to-jpg/">WebP to JPG</a></li></ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Site</h2>
+        <ul class="footer-list"><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p dir="ltr">© 2026 Plainframe</p>
+      <p>No accounts. No uploads. No analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

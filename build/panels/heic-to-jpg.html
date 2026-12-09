@@ -1,0 +1,52 @@
+      <section class="panel" data-tool="heic" aria-label="Tool">
+        <div class="dropzone" data-drop>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 8.5h3l1.2-2h6.6l1.2 2h3v10h-15z"/><circle cx="12" cy="13" r="3.2"/></svg>
+          <p class="drop-title">Drop HEIC photos here</p>
+          <p class="drop-hint">HEIC or HEIF · up to 25 MB each · 20 files</p>
+          <button class="btn btn-secondary" type="button" data-pick>Choose files</button>
+          <input class="visually-hidden" type="file" data-files accept=".heic,.heif,image/heic,image/heif,image/heic-sequence" multiple>
+        </div>
+        <div class="controls controls-split">
+          <fieldset>
+            <legend>Output</legend>
+            <div class="field">
+              <label for="heic-format">Output format</label>
+              <select id="heic-format" data-format>
+                <option value="image/jpeg" selected>JPEG (JPG)</option>
+                <option value="image/png">PNG</option>
+              </select>
+              <p class="hint">JPG opens in almost everything. PNG keeps every pixel, and the file is larger.</p>
+            </div>
+            <div class="field" data-quality-field>
+              <label for="heic-quality">Quality <output for="heic-quality" data-quality-output>90%</output></label>
+              <input type="range" id="heic-quality" data-quality min="50" max="100" step="5" value="90">
+              <p class="hint">90 or more for photos you may print. Lower values make a smaller file for sending.</p>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Before you start</legend>
+            <p class="note">The decoder is a 2 MB file that loads with this page. The first photo can take a moment while it starts. Live Photos save a still image and a short video; only the still image is converted.</p>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-run disabled>Convert photos</button>
+          <button class="btn btn-secondary" type="button" data-clear disabled>Clear</button>
+          <span class="file-facts" data-selection aria-live="polite"></span>
+        </div>
+        <div class="progress-block">
+          <div class="progress" data-progress role="progressbar" aria-label="Processing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+            <span class="progress-fill" data-progress-fill></span>
+          </div>
+          <p class="progress-text" data-progress-text hidden></p>
+        </div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <p class="status status-error" data-error role="alert" hidden></p>
+        <section class="results" data-results hidden aria-label="Results">
+          <div class="results-head">
+            <h3>Results</h3>
+            <p class="results-summary" data-summary></p>
+            <button class="btn btn-quiet" type="button" data-download-all hidden>Download all</button>
+          </div>
+          <ul class="filelist" data-list></ul>
+        </section>
+      </section>

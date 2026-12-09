@@ -1,0 +1,70 @@
+<section class="panel" data-tool="resize" aria-label="Tool">
+        <div class="dropzone" data-drop>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16.5V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 15.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+          <p class="drop-title">Drop an image here</p>
+          <p class="drop-hint">JPG, PNG or WebP · up to 25 MB</p>
+          <button class="btn btn-secondary" type="button" data-pick>Choose file</button>
+          <input class="visually-hidden" type="file" data-files accept="image/jpeg,image/png,image/webp">
+        </div>
+        <p class="file-facts" data-file-meta></p>
+        <div class="controls controls-split">
+          <fieldset>
+            <legend>Dimensions</legend>
+            <div class="segmented">
+              <label><input type="radio" name="resize-unit" value="px" checked> Pixels</label>
+              <label><input type="radio" name="resize-unit" value="percent"> Percent</label>
+            </div>
+            <div class="input-row" data-pixel-fields>
+              <div class="field">
+                <label for="resize-width">Width (px)</label>
+                <input type="number" id="resize-width" data-width min="1" max="12000" step="1" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="resize-height">Height (px)</label>
+                <input type="number" id="resize-height" data-height min="1" max="12000" step="1" inputmode="numeric">
+              </div>
+            </div>
+            <div class="field" data-percent-field hidden>
+              <label for="resize-percent">Scale (%)</label>
+              <input type="number" id="resize-percent" data-percent min="1" max="400" step="1" value="100" inputmode="numeric">
+            </div>
+            <p class="check">
+              <input type="checkbox" id="resize-lock" data-lock checked>
+              <label for="resize-lock">Lock aspect ratio</label>
+            </p>
+            <p class="hint">Largest output: 12000 px on a side.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Presets</legend>
+            <div class="field">
+              <label for="resize-preset">Presets</label>
+              <select id="resize-preset" data-preset>
+                <option value="original">Original size</option>
+                <option value="1080x1080">Square post — 1080 × 1080</option>
+                <option value="1080x1350">Portrait post — 1080 × 1350</option>
+                <option value="1080x1920">Story — 1080 × 1920</option>
+                <option value="1920x1080">16:9 — 1920 × 1080</option>
+                <option value="1200x630">Link preview — 1200 × 630</option>
+                <option value="800x800">Small square — 800 × 800</option>
+              </select>
+            </div>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-download disabled>Download image</button>
+          <button class="btn btn-secondary" type="button" data-reset disabled>Reset</button>
+        </div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <p class="status status-error" data-error role="alert" hidden></p>
+        <section class="results" aria-label="Preview">
+          <div class="results-head">
+            <h3>Preview</h3>
+          </div>
+          <div class="preview-frame">
+            <p class="empty-state" data-empty>No image yet. Add one above and the preview appears here.</p>
+            <canvas data-preview hidden role="img" aria-label="Preview"></canvas>
+          </div>
+          <p class="preview-caption" data-caption></p>
+        </section>
+      </section>
+      <p class="note">The preview shows the actual output pixels. The size under it is measured by encoding the file, not estimated.</p>
